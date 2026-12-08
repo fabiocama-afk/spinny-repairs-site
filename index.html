@@ -1,1030 +1,464 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Spinny Repairs Limited – E-Bike & Cycle Specialists</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinny Repairs – E-Bike &amp; Bike Repairs in London</title>
+<meta name="description" content="Expert e-bike and bike repairs, servicing and diagnostics in London. Same-day service available. WhatsApp to book.">
+<meta name="theme-color" content="#1F3A73">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Spinny Repairs – E-Bike &amp; Bike Repairs">
+<meta property="og:description" content="Expert e-bike and bike repairs in London. Same-day service available.">
+<meta property="og:image" content="assets/link-preview.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #1e2d5a;
-    --navy-light: #243470;
-    --yellow: #f5c518;
-    --yellow-pale: #fff9e0;
-    --white: #ffffff;
-    --off-white: #f8f7f3;
-    --text: #1a1a2e;
-    --text-muted: #6b7280;
-    --border: #e5e3db;
-    --shadow: 0 4px 32px rgba(30,45,90,0.10);
-    --radius: 16px;
+    --navy: #1F3A73;
+    --navy-dark: #152A57;
+    --navy-deep: #0F1F42;
+    --yellow: #F5C518;
+    --light-blue: #6F8DCB;
+    --sky: #EEF2FA;
+    --white: #FFFFFF;
+    --cream: #F7F6F2;
+    --text: #18223A;
+    --muted: #4A5368;
+    --border: #DDE2EC;
+    --radius: 18px;
+    --shadow: 0 10px 40px rgba(31,58,115,.12);
+    --wa: #25D366;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Outfit', system-ui, sans-serif; color: var(--text); background: var(--cream); overflow-x: hidden; line-height: 1.6; }
+  img, svg { display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-  html { scroll-behavior: smooth; }
+  /* Speed stripes – the logo's motif */
+  .stripes { display: flex; flex-direction: column; gap: 6px; }
+  .stripes span { display: block; height: 8px; border-radius: 8px; }
+  .stripes span:nth-child(1) { width: 56px; background: var(--yellow); }
+  .stripes span:nth-child(2) { width: 44px; margin-left: 12px; background: var(--white); }
+  .stripes span:nth-child(3) { width: 32px; margin-left: 24px; background: var(--light-blue); }
+  .stripes.on-light span:nth-child(2) { background: var(--navy); }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--off-white);
-    color: var(--text);
-    overflow-x: hidden;
-  }
+  .stripe-band { height: 30px; display: flex; flex-direction: column; }
+  .stripe-band span { flex: 1; }
+  .stripe-band span:nth-child(1) { background: var(--yellow); }
+  .stripe-band span:nth-child(2) { background: var(--white); }
+  .stripe-band span:nth-child(3) { background: var(--light-blue); }
 
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5%;
-    height: 68px;
-    background: rgba(248,247,243,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    transition: box-shadow .3s;
-  }
-  nav.scrolled { box-shadow: 0 2px 24px rgba(30,45,90,0.10); }
+  /* Nav */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 100; background: var(--navy); transition: box-shadow .3s; }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.25); }
+  .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav-logo svg { height: 46px; width: auto; }
+  .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,.82); text-decoration: none; font-weight: 500; font-size: .95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--yellow); }
+  .btn-book { background: var(--yellow); color: var(--navy) !important; padding: 10px 22px; border-radius: 40px; font-weight: 700 !important; }
+  .btn-book:hover { background: #FFD43B; }
 
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-  .nav-logo img {
-    width: 40px; height: 40px;
-    object-fit: contain;
-    border-radius: 50%;
-    background: var(--navy);
-    padding: 3px;
-  }
-  .nav-logo-text {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
-    color: var(--navy);
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-  .nav-logo-text span { color: var(--yellow); }
+  /* Hero */
+  #hero { background: var(--navy); color: var(--white); padding: 140px 0 90px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--navy); padding: 6px 16px; border-radius: 40px; font-size: .8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 26px; }
+  .hero-title { font-weight: 900; font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: .95; letter-spacing: -1px; margin-bottom: 26px; }
+  .hero-title .script { display: block; font-family: 'Shrikhand', cursive; font-weight: 400; color: var(--yellow); letter-spacing: 0; font-size: 1.08em; line-height: 1.15; }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,.78); max-width: 480px; margin-bottom: 38px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 50px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 20px; height: 20px; }
+  .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 8px 26px rgba(37,211,102,.35); }
+  .btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.35); }
+  .btn-ghost:hover { border-color: #fff; }
+  .btn-yellow { background: var(--yellow); color: var(--navy); box-shadow: 0 8px 26px rgba(245,197,24,.3); }
+  .btn-navy { background: var(--navy); color: #fff; box-shadow: 0 8px 26px rgba(31,58,115,.25); }
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: .875rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: .5px;
-    transition: color .2s;
-  }
-  .nav-links a:hover { color: var(--navy); }
+  .hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .badge { width: min(440px, 100%); aspect-ratio: 1; border-radius: 50%; background: var(--navy-dark); display: flex; align-items: center; justify-content: center; position: relative; box-shadow: inset 0 0 0 10px rgba(255,255,255,.06), 0 30px 80px rgba(0,0,0,.3); }
+  .badge::after { content: ''; position: absolute; inset: -18px; border-radius: 50%; border: 2px dashed rgba(245,197,24,.45); animation: spin 40s linear infinite; }
+  .badge svg { width: 74%; height: auto; }
+  .spokes { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  .nav-cta {
-    background: var(--navy);
-    color: var(--white) !important;
-    padding: 9px 22px;
-    border-radius: 40px;
-    font-size: .85rem !important;
-    transition: background .2s, transform .15s !important;
-  }
-  .nav-cta:hover { background: var(--navy-light) !important; transform: translateY(-1px); }
+  .stats { display: flex; background: var(--white); color: var(--navy); border-radius: 16px; box-shadow: var(--shadow); margin-top: -34px; position: relative; overflow: hidden; }
+  .stat { padding: 16px 26px; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 1.7rem; font-weight: 900; line-height: 1.1; }
+  .stat b i { font-style: normal; color: #B8900A; }
+  .stat small { font-size: .72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    padding: 100px 7% 60px;
-    gap: 60px;
-    position: relative;
-    overflow: hidden;
-  }
-  #hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 80% 20%, rgba(245,197,24,0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 20% 80%, rgba(30,45,90,0.06) 0%, transparent 50%);
-    pointer-events: none;
-  }
+  /* Sections */
+  section { padding: 100px 0; }
+  .tag { display: inline-flex; align-items: center; gap: 12px; font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); margin-bottom: 14px; }
+  .tag .stripes span { height: 4px; }
+  .tag .stripes span:nth-child(1) { width: 22px; } .tag .stripes span:nth-child(2) { width: 16px; margin-left: 6px; } .tag .stripes span:nth-child(3) { width: 10px; margin-left: 12px; }
+  .tag .stripes { gap: 3px; }
+  h2 { font-weight: 900; font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: -.5px; color: var(--navy); margin-bottom: 16px; }
+  h2 .script { font-family: 'Shrikhand', cursive; font-weight: 400; letter-spacing: 0; }
+  .lead { font-size: 1.08rem; color: var(--muted); max-width: 580px; }
 
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--yellow);
-    color: var(--navy);
-    padding: 5px 14px;
-    border-radius: 40px;
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-  .hero-tag::before {
-    content: '';
-    width: 7px; height: 7px;
-    background: var(--navy);
-    border-radius: 50%;
-  }
+  /* Packages */
+  #services { background: var(--cream); }
+  .packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 54px; align-items: stretch; }
+  .pkg { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 32px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .pkg:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .pkg h3 { font-weight: 800; font-size: 1.5rem; color: var(--navy); }
+  .pkg-sub { color: var(--muted); font-size: .95rem; margin-bottom: 24px; }
+  .pkg ul { list-style: none; margin-bottom: 30px; flex: 1; }
+  .pkg li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: .97rem; }
+  .pkg li svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+  .price { font-weight: 900; font-size: 3.2rem; line-height: 1; color: var(--navy); }
+  .price sup { font-size: 1.4rem; vertical-align: super; margin-right: 2px; }
+  .pkg.featured { background: var(--navy); color: #fff; border-color: var(--navy); position: relative; box-shadow: 0 20px 50px rgba(31,58,115,.3); }
+  .pkg.featured h3, .pkg.featured .price { color: #fff; }
+  .pkg.featured .pkg-sub { color: rgba(255,255,255,.7); }
+  .pkg.featured li { border-color: rgba(255,255,255,.14); }
+  .pkg-badge { align-self: flex-start; background: var(--yellow); color: var(--navy); font-size: .75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 14px; border-radius: 40px; margin-bottom: 18px; }
+  .center { text-align: center; margin-top: 48px; }
 
-  .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(3.5rem, 6vw, 5.5rem);
-    line-height: .95;
-    color: var(--navy);
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-  }
-  .hero-title .accent { color: var(--yellow); -webkit-text-stroke: 0px; }
-  .hero-title .outline {
-    -webkit-text-stroke: 2px var(--navy);
-    color: transparent;
-  }
+  /* Pricing */
+  #pricing { background: var(--white); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 40px 0 28px; background: var(--sky); padding: 6px; border-radius: 50px; width: fit-content; }
+  .tab { border: 0; background: none; font: inherit; font-weight: 600; font-size: .95rem; color: var(--muted); padding: 10px 22px; border-radius: 40px; cursor: pointer; transition: all .2s; min-height: 44px; }
+  .tab:hover { color: var(--navy); }
+  .tab[aria-selected="true"] { background: var(--navy); color: #fff; box-shadow: 0 4px 14px rgba(31,58,115,.25); }
+  .panel[hidden] { display: none; }
+  .table-box { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  thead th { background: var(--navy); color: #fff; text-align: left; padding: 16px 24px; font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+  thead th:last-child, td:last-child { text-align: right; }
+  td { padding: 15px 24px; border-top: 1px solid var(--border); font-size: 1rem; }
+  td:last-child { font-weight: 800; color: var(--navy); white-space: nowrap; font-size: 1.05rem; }
+  tbody tr:hover { background: #FFF9E0; }
+  .note { margin-top: 20px; font-size: .88rem; color: var(--muted); }
 
-  .hero-sub {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    max-width: 460px;
-    margin-bottom: 40px;
-    font-weight: 300;
-  }
-
-  .hero-btns {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--navy);
-    color: var(--white);
-    padding: 15px 30px;
-    border-radius: 50px;
-    font-size: .95rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform .2s, box-shadow .2s;
-    box-shadow: 0 6px 24px rgba(30,45,90,0.25);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(30,45,90,0.30); }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--white);
-    color: var(--navy);
-    padding: 15px 30px;
-    border-radius: 50px;
-    font-size: .95rem;
-    font-weight: 500;
-    text-decoration: none;
-    border: 2px solid var(--border);
-    transition: border-color .2s, transform .2s;
-  }
-  .btn-secondary:hover { border-color: var(--navy); transform: translateY(-2px); }
-
-  .btn-whatsapp {
-    background: #25D366;
-    color: white;
-    box-shadow: 0 6px 24px rgba(37,211,102,0.30);
-  }
-  .btn-whatsapp:hover { box-shadow: 0 10px 32px rgba(37,211,102,0.40); }
-
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-  }
-  .hero-badge-ring {
-    width: clamp(300px, 40vw, 480px);
-    height: clamp(300px, 40vw, 480px);
-    border-radius: 50%;
-    background: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 24px 80px rgba(30,45,90,0.30);
-    animation: pulse-ring 4s ease-in-out infinite;
-  }
-  @keyframes pulse-ring {
-    0%,100% { box-shadow: 0 24px 80px rgba(30,45,90,0.30), 0 0 0 0 rgba(245,197,24,0.15); }
-    50% { box-shadow: 0 24px 80px rgba(30,45,90,0.30), 0 0 0 24px rgba(245,197,24,0); }
-  }
-  .hero-logo-img {
-    width: 65%;
-    height: 65%;
-    object-fit: contain;
-    animation: spin-slow 20s linear infinite;
-    opacity: .15;
-    position: absolute;
-  }
-  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .hero-logo-center {
-    width: 55%;
-    height: 55%;
-    object-fit: contain;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-stats {
-    position: absolute;
-    bottom: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 0;
-    background: var(--white);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .stat-item {
-    padding: 16px 28px;
-    text-align: center;
-    border-right: 1px solid var(--border);
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.8rem;
-    color: var(--navy);
-    line-height: 1;
-  }
-  .stat-num span { color: var(--yellow); }
-  .stat-label { font-size: .72rem; color: var(--text-muted); font-weight: 500; letter-spacing: .5px; text-transform: uppercase; }
-
-  /* ── SECTION BASE ── */
-  section { padding: 100px 7%; }
-  .section-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--navy);
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .section-tag::before {
-    content: '';
-    width: 24px; height: 2px;
-    background: var(--yellow);
-  }
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.5rem, 4vw, 3.8rem);
-    color: var(--navy);
-    letter-spacing: 1px;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  .section-sub {
-    font-size: 1rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    max-width: 560px;
-    font-weight: 300;
-  }
-
-  /* ── SERVICES ── */
-  #services { background: var(--navy); }
-  #services .section-tag { color: var(--yellow); }
-  #services .section-tag::before { background: var(--yellow); }
-  #services .section-title { color: var(--white); }
-  #services .section-sub { color: rgba(255,255,255,0.6); }
-
-  .packages-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 56px;
-  }
-
-  .package-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: var(--radius);
-    padding: 36px 32px;
-    position: relative;
-    transition: transform .3s, background .3s;
-    overflow: hidden;
-  }
-  .package-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: rgba(255,255,255,0.2);
-  }
-  .package-card.featured {
-    background: var(--yellow);
-    border-color: var(--yellow);
-  }
-  .package-card.featured::before { background: var(--navy); }
-  .package-card.featured .pkg-title,
-  .package-card.featured .pkg-price,
-  .package-card.featured .pkg-feature { color: var(--navy); }
-  .package-card.featured .pkg-sub { color: rgba(30,45,90,0.6); }
-  .package-card:not(.featured):hover { transform: translateY(-6px); background: rgba(255,255,255,0.10); }
-  .package-card.featured:hover { transform: translateY(-6px); }
-
-  .pkg-badge {
-    display: inline-block;
-    background: var(--navy);
-    color: var(--yellow);
-    font-size: .7rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 40px;
-    margin-bottom: 20px;
-  }
-
-  .pkg-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2rem;
-    color: var(--white);
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-  }
-  .pkg-sub { font-size: .85rem; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
-
-  .pkg-features { list-style: none; margin-bottom: 32px; }
-  .pkg-feature {
-    color: var(--white);
-    font-size: .9rem;
-    font-weight: 400;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pkg-feature::before {
-    content: '✓';
-    width: 20px; height: 20px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: .7rem;
-    flex-shrink: 0;
-  }
-  .package-card.featured .pkg-feature::before { background: rgba(30,45,90,0.15); }
-
-  .pkg-price {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3.2rem;
-    color: var(--white);
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-  .pkg-price sup { font-size: 1.4rem; vertical-align: super; }
-
-  /* ── PRICING TABLE ── */
-  #pricing { background: var(--off-white); }
-
-  .pricing-tabs {
-    display: flex;
-    gap: 8px;
-    margin: 40px 0 32px;
-    background: var(--white);
-    padding: 6px;
-    border-radius: 50px;
-    width: fit-content;
-    border: 1px solid var(--border);
-  }
-  .tab-btn {
-    padding: 10px 24px;
-    border-radius: 40px;
-    border: none;
-    background: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: .85rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all .25s;
-  }
-  .tab-btn.active {
-    background: var(--navy);
-    color: var(--white);
-    box-shadow: 0 4px 12px rgba(30,45,90,0.2);
-  }
-
-  .pricing-panel { display: none; }
-  .pricing-panel.active { display: block; }
-
-  .pricing-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--white);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-  }
-  .pricing-table thead tr { background: var(--navy); }
-  .pricing-table thead th {
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-size: .8rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 16px 24px;
-    text-align: left;
-  }
-  .pricing-table thead th:last-child { text-align: right; }
-
-  .pricing-table tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
-  .pricing-table tbody tr:last-child { border-bottom: none; }
-  .pricing-table tbody tr:hover { background: var(--yellow-pale); }
-
-  .pricing-table td {
-    padding: 14px 24px;
-    font-size: .9rem;
-    color: var(--text);
-    font-weight: 400;
-  }
-  .pricing-table td:last-child {
-    text-align: right;
-    font-family: 'DM Mono', monospace;
-    font-size: .9rem;
-    color: var(--navy);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .category-row td {
-    background: rgba(245,197,24,0.12);
-    color: var(--navy);
-    font-weight: 600;
-    font-size: .8rem;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    padding: 10px 24px;
-  }
-
-  /* ── WHY US ── */
-  #why {
-    background: var(--white);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .why-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  .why-card {
-    background: var(--off-white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    transition: transform .2s, box-shadow .2s;
-  }
+  /* Why */
+  #why { background: var(--sky); }
+  .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+  .why-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .why-card { background: #fff; border-radius: var(--radius); padding: 28px 24px; border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
   .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-  .why-icon {
-    width: 44px; height: 44px;
-    background: var(--navy);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-    font-size: 1.2rem;
-  }
-  .why-card h4 {
-    font-size: .95rem;
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-  .why-card p { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+  .icon { width: 48px; height: 48px; border-radius: 14px; background: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .icon svg { width: 24px; height: 24px; }
+  .why-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .why-card p { font-size: .95rem; color: var(--muted); }
 
-  /* ── CONTACT ── */
-  #contact {
-    background: var(--navy);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  #contact::before {
-    content: '';
-    position: absolute;
-    top: -100px; left: 50%;
-    transform: translateX(-50%);
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(245,197,24,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  #contact .section-title { color: var(--white); }
-  #contact .section-tag { color: var(--yellow); margin: 0 auto 16px; display: flex; justify-content: center; }
-  #contact .section-tag::before { background: var(--yellow); }
-  #contact .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 48px; text-align: center; max-width: 480px; }
+  /* Contact */
+  #contact { background: var(--navy); color: #fff; text-align: center; }
+  #contact h2 { color: #fff; }
+  #contact .tag { color: var(--yellow); justify-content: center; }
+  #contact .lead { color: rgba(255,255,255,.75); margin: 0 auto 48px; }
+  .contact-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 48px; }
+  .contact-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: 28px 30px; min-width: 210px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; transition: background .2s, transform .2s; }
+  .contact-card:hover { background: rgba(255,255,255,.13); transform: translateY(-4px); }
+  .contact-card svg { width: 32px; height: 32px; }
+  .contact-card small { font-size: .78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.65); }
+  .contact-card span { font-weight: 600; }
+  .contact-card.wa { background: rgba(37,211,102,.16); border-color: rgba(37,211,102,.4); }
 
-  .contact-methods {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 60px;
-  }
-  .contact-card {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: var(--radius);
-    padding: 28px 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--white);
-    min-width: 160px;
-    transition: background .2s, transform .2s;
-  }
-  .contact-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-4px); }
-  .contact-card .cc-icon { font-size: 1.8rem; }
-  .contact-card .cc-label { font-size: .8rem; color: rgba(255,255,255,0.5); font-weight: 500; letter-spacing: .5px; text-transform: uppercase; }
-  .contact-card .cc-value { font-size: .9rem; font-weight: 500; }
-  .contact-card.wa { background: rgba(37,211,102,0.15); border-color: rgba(37,211,102,0.3); }
-  .contact-card.wa:hover { background: rgba(37,211,102,0.25); }
+  /* Socials */
+  #socials { background: var(--cream); padding: 64px 0; text-align: center; }
+  #socials .tag { justify-content: center; margin-bottom: 24px; }
+  .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+  .social { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 50px; background: #fff; border: 2px solid var(--border); text-decoration: none; font-weight: 600; color: var(--navy); transition: all .2s; }
+  .social svg { width: 20px; height: 20px; }
+  .social:hover { background: var(--navy); border-color: var(--navy); color: #fff; transform: translateY(-3px); }
 
-  .map-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--yellow);
-    color: var(--navy);
-    padding: 15px 32px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: .95rem;
-    text-decoration: none;
-    transition: transform .2s, box-shadow .2s;
-    box-shadow: 0 6px 24px rgba(245,197,24,0.3);
-  }
-  .map-link:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(245,197,24,0.4); }
-
-  /* ── SOCIALS ── */
-  #socials {
-    background: var(--off-white);
-    text-align: center;
-    padding: 60px 7%;
-  }
-  .socials-inner { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
-
-  .social-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 28px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: .9rem;
-    transition: transform .2s, box-shadow .2s;
-    border: 2px solid var(--border);
-    color: var(--text);
-    background: var(--white);
-  }
-  .social-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
-  .social-btn.instagram { --accent: #E4405F; }
-  .social-btn.tiktok { --accent: #000000; }
-  .social-btn.facebook { --accent: #1877F2; }
-  .social-btn.youtube { --accent: #FF0000; }
-  .social-btn:hover { background: var(--accent); color: white; }
-  .social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-  /* ── FOOTER ── */
-  footer {
-    background: #111827;
-    color: rgba(255,255,255,0.4);
-    text-align: center;
-    padding: 28px 7%;
-    font-size: .82rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  /* Footer */
+  footer { background: var(--navy-deep); color: rgba(255,255,255,.7); padding: 34px 0; font-size: .9rem; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .foot-brand { display: flex; align-items: center; gap: 14px; }
+  .foot-brand svg { height: 34px; width: auto; }
   footer a { color: var(--yellow); text-decoration: none; }
 
-  /* ── WHATSAPP FLOAT ── */
-  .wa-float {
-    position: fixed;
-    bottom: 28px; right: 28px;
-    z-index: 999;
-    width: 60px; height: 60px;
-    background: #25D366;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 28px rgba(37,211,102,0.45);
-    text-decoration: none;
-    transition: transform .2s, box-shadow .2s;
-    animation: wa-bounce 2.5s ease-in-out infinite;
-  }
-  @keyframes wa-bounce {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  .wa-float:hover { transform: scale(1.1) !important; animation: none; box-shadow: 0 10px 36px rgba(37,211,102,0.55); }
-  .wa-float svg { width: 30px; height: 30px; fill: white; }
+  /* WhatsApp float */
+  .wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 99; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(37,211,102,.45); transition: transform .2s; }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 30px; height: 30px; }
 
-  /* ── ANIMATIONS ── */
-  .fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
 
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    #hero { grid-template-columns: 1fr; padding: 120px 6% 80px; }
-    .hero-visual { display: none; }
-    .packages-grid { grid-template-columns: 1fr; }
-    #why { grid-template-columns: 1fr; gap: 48px; padding: 80px 6%; }
-    .nav-links { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .spokes, .badge::after { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
   }
-  @media (max-width: 600px) {
-    section { padding: 80px 5%; }
-    #contact { padding: 80px 5%; }
-    .pricing-tabs { flex-wrap: wrap; width: 100%; border-radius: 12px; }
-    .stat-item { padding: 12px 18px; }
+  @media (max-width: 960px) {
+    .hero-grid, .why-grid { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .badge { width: min(300px, 80vw); }
+    .packages { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .nav-links li:not(:last-child) { display: none; }
+    #hero { padding-top: 120px; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 72px 0; }
+    .why-cards { grid-template-columns: 1fr; }
+    .nav-logo svg { height: 38px; }
+    .stat { padding: 12px 14px; }
+    .stat b { font-size: 1.35rem; }
+    .tabs { border-radius: 16px; }
+    td, thead th { padding: 13px 16px; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">
-    <img src="logo.png" alt="Spinny Repairs" onerror="this.style.display='none'"/>
-    <div class="nav-logo-text">SPINNY<br/><span>REPAIRS</span></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" class="nav-cta">Book Now</a></li>
-  </ul>
+<nav id="navbar" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Spinny Repairs home"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spinny Repairs" viewBox="0.00 47.00 701.55 210.00"><rect x="24" y="118" width="176" height="18" rx="9" fill="#F5C518"/><rect x="44" y="143" width="156" height="18" rx="9" fill="#FFFFFF"/><rect x="64" y="168" width="136" height="18" rx="9" fill="#6F8DCB"/><g transform="translate(270 152)"><circle r="74" fill="none" stroke="#FFFFFF" stroke-width="14"/><g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><line x1="-60" x2="60" transform="rotate(0)"/><line x1="-60" x2="60" transform="rotate(30)"/><line x1="-60" x2="60" transform="rotate(60)"/><line x1="-60" x2="60" transform="rotate(90)"/><line x1="-60" x2="60" transform="rotate(120)"/><line x1="-60" x2="60" transform="rotate(150)"/></g><circle r="18" fill="#F5C518" stroke="#F5C518" stroke-width="4"/><path d="M2 -10 L-6 2 L-1 2 L-3 10 L6 -2 L1 -2 Z" fill="#1F3A73"/></g><path transform="translate(388.25 156.8)" d="M46.644 -32.76Q46.644 -30.03 44.498999999999995 -28.314Q42.354 -26.598 38.532 -26.598Q34.632 -26.598 31.941 -28.548000000000002Q29.25 -30.498 29.25 -33.462Q29.25 -34.476 29.562 -35.412Q28.158 -35.802 27.066 -35.802Q25.116 -35.802 23.829 -34.866Q22.542 -33.93 22.62 -32.214Q22.62 -30.186 24.648 -28.782Q26.676 -27.378 31.2 -25.272Q35.1 -23.556 37.635000000000005 -22.113Q40.17 -20.67 41.925 -18.486Q43.68 -16.302 43.68 -13.338Q43.68 -12.714 43.368 -10.998Q42.12 -5.772 36.426 -2.73Q30.732 0.312 21.45 0.312Q10.998 0.312 4.875 -2.496Q-1.248 -5.304 -1.248 -10.218Q-1.248 -13.572 0.7799999999999999 -15.288Q2.808 -17.004 6.162 -17.004Q10.062 -17.004 12.831 -14.586Q15.6 -12.168 15.6 -8.424Q15.6 -7.41 15.366 -6.318Q17.238 -5.85 18.954 -5.85Q20.982 -5.85 22.308 -6.942Q23.634 -8.034 23.634 -9.984Q23.556 -11.778 21.84 -13.065000000000001Q20.124 -14.352 16.38 -16.146Q12.87 -17.784 10.608 -19.227Q8.346 -20.67 6.747 -22.854Q5.148 -25.038 5.148 -28.002Q5.148 -34.398 10.491 -38.181Q15.834 -41.964 25.662 -41.964Q32.136 -41.964 36.855000000000004 -40.794Q41.574 -39.624 44.108999999999995 -37.518Q46.644 -35.412 46.644 -32.76ZM99.918 -26.754Q99.918 -23.088 98.904 -19.032Q96.564 -9.36 90.16799999999999 -4.329Q83.77199999999999 0.702 75.348 0.702Q69.966 0.702 65.988 -1.56L63.492 6.786Q63.17999999999999 7.644 63.17999999999999 8.424Q63.17999999999999 9.282 63.56999999999999 9.867Q63.959999999999994 10.452 64.584 10.998Q65.208 11.622 65.40299999999999 12.012Q65.598 12.402 65.442 12.948Q65.13 13.962 63.959999999999994 14.391Q62.79 14.82 60.372 14.82H42.51Q40.482 14.82 39.584999999999994 14.157Q38.687999999999995 13.494 39.077999999999996 12.48Q39.233999999999995 11.856 39.623999999999995 11.466000000000001Q40.013999999999996 11.076 40.715999999999994 10.764Q41.885999999999996 9.984 42.587999999999994 9.165Q43.29 8.346 43.836 6.552L55.224 -30.81Q55.458 -31.512 55.458 -31.98Q55.458 -32.838 55.068 -33.345Q54.678 -33.852 53.897999999999996 -34.398Q53.117999999999995 -35.022 52.806 -35.489999999999995Q52.494 -35.958 52.727999999999994 -36.738Q53.196 -38.532 57.641999999999996 -39.897Q62.087999999999994 -41.262 66.924 -41.262Q70.356 -41.262 72.579 -39.546Q74.80199999999999 -37.83 75.114 -34.788Q80.418 -41.574 87.048 -41.574Q93.054 -41.574 96.486 -37.596000000000004Q99.918 -33.618 99.918 -26.754ZM79.872 -28.002Q79.872 -29.64 79.36500000000001 -30.147Q78.858 -30.654 77.922 -30.654Q77.22 -30.654 76.128 -29.991Q75.036 -29.328 73.944 -27.768L67.782 -7.332Q68.71799999999999 -6.396 70.044 -6.396Q72.15 -6.396 74.061 -8.775Q75.972 -11.154 78.0 -18.408Q79.872 -25.35 79.872 -28.002ZM129.168 -34.866Q129.168 -33.072 128.622 -31.434L121.446 -8.112Q121.212 -7.176 121.212 -6.474Q121.212 -5.46 121.602 -4.875Q121.992 -4.29 122.694 -3.7439999999999998Q123.24000000000001 -3.198 123.474 -2.847Q123.708 -2.496 123.55199999999999 -1.95Q123.162 -0.9359999999999999 121.992 -0.46799999999999997Q120.822 0.0 118.404 0.0H100.62Q98.592 0.0 97.656 -0.663Q96.72 -1.326 97.032 -2.418Q97.344 -3.354 98.67 -4.056Q99.84 -4.68 100.62 -5.538Q101.4 -6.396 101.946 -8.268L108.732 -30.81Q108.96600000000001 -31.512 108.96600000000001 -31.98Q108.96600000000001 -32.838 108.57600000000001 -33.345Q108.186 -33.852 107.406 -34.398Q106.626 -35.022 106.314 -35.489999999999995Q106.002 -35.958 106.236 -36.738Q106.70400000000001 -38.532 111.15 -39.897Q115.596 -41.262 120.432 -41.262Q124.956 -41.262 127.06200000000001 -39.546Q129.168 -37.83 129.168 -34.866ZM132.756 -51.636Q132.756 -49.608 131.703 -47.658Q130.65 -45.708 128.739 -44.498999999999995Q126.828 -43.29 124.488 -43.29Q121.524 -43.29 119.535 -45.278999999999996Q117.546 -47.268 117.468 -50.232Q117.468 -52.182 118.482 -54.093Q119.49600000000001 -56.004 121.36800000000001 -57.251999999999995Q123.24000000000001 -58.5 125.658 -58.5Q128.7 -58.5 130.728 -56.510999999999996Q132.756 -54.522 132.756 -51.636ZM176.98199999999997 -10.764Q176.826 -10.452 176.826 -9.828Q176.826 -9.282 177.099 -8.969999999999999Q177.37199999999999 -8.658 177.83999999999997 -8.658Q178.77599999999998 -8.658 179.43899999999996 -9.477Q180.10199999999998 -10.296 180.33599999999998 -10.296Q180.726 -10.296 180.95999999999998 -9.789Q181.194 -9.282 181.194 -8.58Q181.272 -6.318 179.712 -4.173Q178.152 -2.028 175.149 -0.663Q172.146 0.702 167.934 0.702Q162.786 0.702 159.744 -1.677Q156.702 -4.056 156.624 -8.034Q156.624 -10.92 158.028 -14.508L162.31799999999998 -25.74Q162.708 -26.754 162.708 -27.378Q162.708 -28.392 162.04500000000002 -28.977Q161.382 -29.562 160.446 -29.562Q158.73 -29.562 157.17 -27.963Q155.60999999999999 -26.364 154.908 -24.024L150.072 -8.112Q149.76 -7.254 149.76 -6.474Q149.76 -5.538 150.14999999999998 -4.953Q150.54 -4.368 151.242 -3.7439999999999998Q151.78799999999998 -3.276 152.022 -2.886Q152.256 -2.496 152.1 -1.95Q151.78799999999998 -0.9359999999999999 150.618 -0.46799999999999997Q149.44799999999998 0.0 146.952 0.0H129.16799999999998Q127.13999999999999 0.0 126.243 -0.663Q125.34599999999999 -1.326 125.57999999999998 -2.418Q125.892 -3.354 127.21799999999999 -4.056Q128.38799999999998 -4.68 129.16799999999998 -5.538Q129.94799999999998 -6.396 130.494 -8.268L137.43599999999998 -30.81Q137.59199999999998 -31.2 137.59199999999998 -31.902Q137.59199999999998 -32.76 137.24099999999999 -33.227999999999994Q136.89 -33.696 136.10999999999999 -34.398Q135.32999999999998 -35.022 135.01799999999997 -35.489999999999995Q134.706 -35.958 134.94 -36.738Q135.408 -38.532 139.85399999999998 -39.897Q144.29999999999998 -41.262 149.136 -41.262Q153.036 -41.262 155.298 -39.117000000000004Q157.56 -36.972 157.326 -33.15Q160.524 -37.752 164.112 -39.507000000000005Q167.7 -41.262 171.91199999999998 -41.262Q176.67 -41.262 179.59499999999997 -38.376000000000005Q182.51999999999998 -35.49 182.51999999999998 -30.888Q182.51999999999998 -28.47 181.73999999999998 -26.13ZM232.82999999999998 -10.764Q232.674 -10.452 232.674 -9.828Q232.674 -9.282 232.947 -8.969999999999999Q233.22 -8.658 233.688 -8.658Q234.624 -8.658 235.28699999999998 -9.477Q235.95 -10.296 236.184 -10.296Q236.574 -10.296 236.808 -9.789Q237.042 -9.282 237.042 -8.58Q237.12 -6.318 235.56 -4.173Q234.0 -2.028 230.997 -0.663Q227.994 0.702 223.782 0.702Q218.63400000000001 0.702 215.592 -1.677Q212.55 -4.056 212.472 -8.034Q212.472 -10.92 213.876 -14.508L218.166 -25.74Q218.556 -26.754 218.556 -27.378Q218.556 -28.392 217.89300000000003 -28.977Q217.23000000000002 -29.562 216.294 -29.562Q214.578 -29.562 213.018 -27.963Q211.458 -26.364 210.756 -24.024L205.92000000000002 -8.112Q205.608 -7.254 205.608 -6.474Q205.608 -5.538 205.998 -4.953Q206.388 -4.368 207.09 -3.7439999999999998Q207.636 -3.276 207.87 -2.886Q208.104 -2.496 207.948 -1.95Q207.636 -0.9359999999999999 206.466 -0.46799999999999997Q205.296 0.0 202.8 0.0H185.016Q182.988 0.0 182.091 -0.663Q181.194 -1.326 181.428 -2.418Q181.74 -3.354 183.066 -4.056Q184.236 -4.68 185.016 -5.538Q185.796 -6.396 186.342 -8.268L193.284 -30.81Q193.44 -31.2 193.44 -31.902Q193.44 -32.76 193.089 -33.227999999999994Q192.738 -33.696 191.958 -34.398Q191.178 -35.022 190.86599999999999 -35.489999999999995Q190.554 -35.958 190.788 -36.738Q191.256 -38.532 195.702 -39.897Q200.148 -41.262 204.984 -41.262Q208.88400000000001 -41.262 211.14600000000002 -39.117000000000004Q213.40800000000002 -36.972 213.174 -33.15Q216.372 -37.752 219.96 -39.507000000000005Q223.548 -41.262 227.76 -41.262Q232.518 -41.262 235.44299999999998 -38.376000000000005Q238.368 -35.49 238.368 -30.888Q238.368 -28.47 237.588 -26.13ZM289.302 -30.966Q289.302 -26.832 287.82 -22.074Q284.934 -12.48 278.577 -3.978Q272.22 4.524 263.991 9.672Q255.762 14.82 247.572 14.82Q243.51600000000002 14.82 240.591 13.416Q237.66600000000003 12.012 236.14500000000004 9.672Q234.62400000000002 7.332 234.62400000000002 4.68Q234.62400000000002 3.51 235.014 2.106Q235.716 -0.078 237.354 -1.248Q238.99200000000002 -2.418 241.25400000000002 -2.418Q244.842 -2.418 247.14300000000003 0.038999999999999924Q249.44400000000002 2.496 250.068 6.786Q255.06 6.552 259.272 2.496Q255.294 1.794 253.383 -0.19500000000000006Q251.472 -2.184 250.77 -6.396L247.65 -25.506Q247.41600000000003 -26.988 246.98700000000002 -27.573Q246.55800000000002 -28.158 245.85600000000002 -28.158Q245.31 -28.158 244.56900000000002 -27.612000000000002Q243.828 -27.066 243.51600000000002 -27.066Q242.89200000000002 -27.066 242.89200000000002 -28.392Q242.89200000000002 -29.483999999999998 243.282 -30.732Q244.686 -35.178 248.508 -38.259Q252.33 -41.34 257.40000000000003 -41.34Q262.392 -41.34 264.771 -38.376000000000005Q267.15000000000003 -35.412 267.85200000000003 -29.25L270.192 -12.09Q270.42600000000004 -10.14 271.596 -10.14Q273.0 -10.14 274.872 -12.675Q276.744 -15.21 278.538 -19.89Q276.19800000000004 -21.996 274.95000000000005 -24.726Q273.702 -27.456 273.702 -30.576Q273.702 -32.994 274.326 -34.944Q275.262 -38.064 277.251 -39.663Q279.24 -41.262 281.736 -41.262Q285.168 -41.262 287.235 -38.492999999999995Q289.302 -35.724 289.302 -30.966Z" fill="#FFFFFF"/><path transform="translate(436.89 205.34)" d="M6.63 -8.52V-12.66H10.26Q11.49 -12.66 12.135 -13.26Q12.78 -13.86 12.78 -14.85Q12.78 -15.84 12.135 -16.439999999999998Q11.49 -17.04 10.26 -17.04H6.63V-21.36H11.219999999999999Q13.44 -21.36 15.120000000000001 -20.549999999999997Q16.8 -19.74 17.759999999999998 -18.299999999999997Q18.72 -16.86 18.72 -14.94Q18.72 -13.02 17.744999999999997 -11.579999999999998Q16.77 -10.139999999999999 15.03 -9.329999999999998Q13.29 -8.52 10.92 -8.52ZM1.77 0.0V-21.36H7.77V0.0ZM13.29 0.0 7.47 -9.12 12.87 -10.29 20.099999999999998 0.0ZM32.02 0.0V-21.36H38.019999999999996V0.0ZM36.88 0.0V-4.9799999999999995H48.34V0.0ZM36.88 -8.459999999999999V-13.32H47.230000000000004V-8.459999999999999ZM36.88 -16.38V-21.36H48.16V-16.38ZM66.05 -7.5V-11.82H69.92Q70.61 -11.82 71.195 -12.105Q71.78 -12.389999999999999 72.14 -12.974999999999998Q72.5 -13.559999999999999 72.5 -14.43Q72.5 -15.299999999999999 72.14 -15.884999999999998Q71.78 -16.47 71.195 -16.755Q70.61 -17.04 69.92 -17.04H66.05V-21.36H71.09Q73.16 -21.36 74.825 -20.535Q76.49000000000001 -19.71 77.465 -18.165Q78.44 -16.62 78.44 -14.43Q78.44 -12.27 77.465 -10.71Q76.49000000000001 -9.15 74.825 -8.325Q73.16 -7.5 71.09 -7.5ZM61.190000000000005 0.0V-21.36H67.19V0.0ZM89.16000000000001 0.0 97.29 -21.36H103.41L111.45 0.0H105.21000000000001L99.24000000000001 -18.15H101.4L95.28 0.0ZM94.44 -3.5999999999999996V-8.28H106.38V-3.5999999999999996ZM123.39999999999999 0.0V-21.36H129.4V0.0ZM147.79999999999998 -8.52V-12.66H151.42999999999998Q152.66 -12.66 153.305 -13.26Q153.95 -13.86 153.95 -14.85Q153.95 -15.84 153.305 -16.439999999999998Q152.66 -17.04 151.42999999999998 -17.04H147.79999999999998V-21.36H152.39Q154.60999999999999 -21.36 156.29 -20.549999999999997Q157.97 -19.74 158.93 -18.299999999999997Q159.89 -16.86 159.89 -14.94Q159.89 -13.02 158.915 -11.579999999999998Q157.94 -10.139999999999999 156.2 -9.329999999999998Q154.45999999999998 -8.52 152.08999999999997 -8.52ZM142.94 0.0V-21.36H148.94V0.0ZM154.45999999999998 0.0 148.64 -9.12 154.04 -10.29 161.26999999999998 0.0ZM180.08999999999997 0.36Q177.35999999999999 0.36 175.33499999999998 -0.435Q173.30999999999997 -1.23 171.6 -2.9699999999999998L175.35 -6.72Q176.51999999999998 -5.609999999999999 177.81 -5.0249999999999995Q179.1 -4.4399999999999995 180.57 -4.4399999999999995Q181.79999999999998 -4.4399999999999995 182.42999999999998 -4.8149999999999995Q183.05999999999997 -5.1899999999999995 183.05999999999997 -5.85Q183.05999999999997 -6.51 182.51999999999998 -6.945Q181.98 -7.38 181.09499999999997 -7.725Q180.20999999999998 -8.07 179.14499999999998 -8.43Q178.07999999999998 -8.79 177.02999999999997 -9.3Q175.98 -9.81 175.09499999999997 -10.545Q174.20999999999998 -11.28 173.67 -12.375Q173.13 -13.469999999999999 173.13 -15.059999999999999Q173.13 -17.13 174.12 -18.63Q175.10999999999999 -20.13 176.90999999999997 -20.924999999999997Q178.70999999999998 -21.72 181.14 -21.72Q183.54 -21.72 185.59499999999997 -20.955Q187.64999999999998 -20.189999999999998 189.0 -18.779999999999998L185.22 -15.03Q184.23 -15.99 183.24 -16.455Q182.25 -16.919999999999998 181.07999999999998 -16.919999999999998Q180.14999999999998 -16.919999999999998 179.59499999999997 -16.619999999999997Q179.04 -16.32 179.04 -15.719999999999999Q179.04 -15.09 179.57999999999998 -14.684999999999999Q180.11999999999998 -14.28 181.005 -13.95Q181.89 -13.62 182.95499999999998 -13.26Q184.01999999999998 -12.9 185.07 -12.405000000000001Q186.11999999999998 -11.91 187.005 -11.145Q187.89 -10.379999999999999 188.43 -9.239999999999998Q188.97 -8.1 188.97 -6.4799999999999995Q188.97 -3.21 186.64499999999998 -1.425Q184.32 0.36 180.08999999999997 0.36Z" fill="#F5C518"/></svg></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" rel="noopener" class="btn-book">Book now</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- HERO -->
+<main>
 <section id="hero">
-  <div class="hero-content">
-    <div class="hero-tag">London's E-Bike Specialists</div>
-    <h1 class="hero-title">
-      KEEP YOUR<br/>
-      <span class="accent">WHEELS</span><br/>
-      <span class="outline">SPINNING</span>
-    </h1>
-    <p class="hero-sub">Expert e-bike and cycle repairs, servicing &amp; diagnostics. Same-day service available — DM or WhatsApp to get booked in today.</p>
-    <div class="hero-btns">
-      <a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" class="btn-primary btn-whatsapp">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.531 5.852L.057 23.25c-.072.27.015.557.217.742.148.136.342.21.54.21.068 0 .136-.009.203-.027l5.687-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.698-.504-5.254-1.39l-.377-.218-3.377.883.9-3.288-.24-.384A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill-rule="evenodd"/></svg>
-        WhatsApp Us
-      </a>
-      <a href="#services" class="btn-secondary">View Services ↓</a>
-    </div>
-  </div>
-  <div class="hero-visual">
-    <div class="hero-badge-ring">
-      <!-- Decorative spinning ring SVG -->
-      <svg class="hero-logo-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="90" fill="none" stroke="#f5c518" stroke-width="1" stroke-dasharray="8 6"/>
-        <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="4 8"/>
-      </svg>
-      <!-- Inline SVG logo recreation -->
-      <svg class="hero-logo-center" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <!-- Outer circle -->
-        <circle cx="100" cy="100" r="85" fill="none" stroke="white" stroke-width="10"/>
-        <!-- S letter -->
-        <text x="52" y="130" font-family="Georgia, serif" font-size="88" font-weight="bold" fill="white" letter-spacing="-2">S</text>
-        <!-- R letter -->
-        <text x="88" y="145" font-family="Georgia, serif" font-size="100" font-weight="bold" fill="white">R</text>
-        <!-- Yellow wheel -->
-        <circle cx="95" cy="118" r="22" fill="none" stroke="#f5c518" stroke-width="4"/>
-        <circle cx="95" cy="118" r="4" fill="#f5c518"/>
-        <line x1="95" y1="96" x2="95" y2="140" stroke="#f5c518" stroke-width="2"/>
-        <line x1="73" y1="118" x2="117" y2="118" stroke="#f5c518" stroke-width="2"/>
-        <line x1="79" y1="102" x2="111" y2="134" stroke="#f5c518" stroke-width="2"/>
-        <line x1="111" y1="102" x2="79" y2="134" stroke="#f5c518" stroke-width="2"/>
-        <line x1="73" y1="111" x2="117" y2="125" stroke="#f5c518" stroke-width="1.5"/>
-        <line x1="73" y1="125" x2="117" y2="111" stroke="#f5c518" stroke-width="1.5"/>
-        <line x1="82" y1="99" x2="108" y2="137" stroke="#f5c518" stroke-width="1.5"/>
-        <line x1="108" y1="99" x2="82" y2="137" stroke="#f5c518" stroke-width="1.5"/>
-      </svg>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">24<span>hr</span></div>
-        <div class="stat-label">Turnaround</div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill">London's e-bike specialists</div>
+      <h1 class="hero-title">KEEP YOUR WHEELS <span class="script">spinning</span></h1>
+      <p class="hero-sub">Expert e-bike and cycle repairs, servicing and diagnostics. Same-day service available — DM or WhatsApp to get booked in today.</p>
+      <div class="btns">
+        <a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.531 5.852L.057 23.25c-.072.27.015.557.217.742.148.136.342.21.54.21.068 0 .136-.009.203-.027l5.687-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.698-.504-5.254-1.39l-.377-.218-3.377.883.9-3.288-.24-.384A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill-rule="evenodd"/></svg> WhatsApp us</a>
+        <a href="#services" class="btn btn-ghost">View services</a>
       </div>
-      <div class="stat-item">
-        <div class="stat-num">£<span>75</span></div>
-        <div class="stat-label">From</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">E<span>+</span></div>
-        <div class="stat-label">E-Bike Ready</div>
+    </div>
+    <div class="hero-visual">
+      <div class="badge"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spinny Repairs logo" viewBox="0.00 47.00 375.00 324.36"><rect x="24" y="118" width="176" height="18" rx="9" fill="#F5C518"/><rect x="44" y="143" width="156" height="18" rx="9" fill="#FFFFFF"/><rect x="64" y="168" width="136" height="18" rx="9" fill="#6F8DCB"/><g transform="translate(270 152)"><circle r="74" fill="none" stroke="#FFFFFF" stroke-width="14"/><g class="spokes" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><line x1="-60" x2="60" transform="rotate(0)"/><line x1="-60" x2="60" transform="rotate(30)"/><line x1="-60" x2="60" transform="rotate(60)"/><line x1="-60" x2="60" transform="rotate(90)"/><line x1="-60" x2="60" transform="rotate(120)"/><line x1="-60" x2="60" transform="rotate(150)"/></g><circle r="18" fill="#F5C518" stroke="#F5C518" stroke-width="4"/><path d="M2 -10 L-6 2 L-1 2 L-3 10 L6 -2 L1 -2 Z" fill="#1F3A73"/></g><path transform="translate(43.47 305)" d="M46.644 -32.76Q46.644 -30.03 44.498999999999995 -28.314Q42.354 -26.598 38.532 -26.598Q34.632 -26.598 31.941 -28.548000000000002Q29.25 -30.498 29.25 -33.462Q29.25 -34.476 29.562 -35.412Q28.158 -35.802 27.066 -35.802Q25.116 -35.802 23.829 -34.866Q22.542 -33.93 22.62 -32.214Q22.62 -30.186 24.648 -28.782Q26.676 -27.378 31.2 -25.272Q35.1 -23.556 37.635000000000005 -22.113Q40.17 -20.67 41.925 -18.486Q43.68 -16.302 43.68 -13.338Q43.68 -12.714 43.368 -10.998Q42.12 -5.772 36.426 -2.73Q30.732 0.312 21.45 0.312Q10.998 0.312 4.875 -2.496Q-1.248 -5.304 -1.248 -10.218Q-1.248 -13.572 0.7799999999999999 -15.288Q2.808 -17.004 6.162 -17.004Q10.062 -17.004 12.831 -14.586Q15.6 -12.168 15.6 -8.424Q15.6 -7.41 15.366 -6.318Q17.238 -5.85 18.954 -5.85Q20.982 -5.85 22.308 -6.942Q23.634 -8.034 23.634 -9.984Q23.556 -11.778 21.84 -13.065000000000001Q20.124 -14.352 16.38 -16.146Q12.87 -17.784 10.608 -19.227Q8.346 -20.67 6.747 -22.854Q5.148 -25.038 5.148 -28.002Q5.148 -34.398 10.491 -38.181Q15.834 -41.964 25.662 -41.964Q32.136 -41.964 36.855000000000004 -40.794Q41.574 -39.624 44.108999999999995 -37.518Q46.644 -35.412 46.644 -32.76ZM99.918 -26.754Q99.918 -23.088 98.904 -19.032Q96.564 -9.36 90.16799999999999 -4.329Q83.77199999999999 0.702 75.348 0.702Q69.966 0.702 65.988 -1.56L63.492 6.786Q63.17999999999999 7.644 63.17999999999999 8.424Q63.17999999999999 9.282 63.56999999999999 9.867Q63.959999999999994 10.452 64.584 10.998Q65.208 11.622 65.40299999999999 12.012Q65.598 12.402 65.442 12.948Q65.13 13.962 63.959999999999994 14.391Q62.79 14.82 60.372 14.82H42.51Q40.482 14.82 39.584999999999994 14.157Q38.687999999999995 13.494 39.077999999999996 12.48Q39.233999999999995 11.856 39.623999999999995 11.466000000000001Q40.013999999999996 11.076 40.715999999999994 10.764Q41.885999999999996 9.984 42.587999999999994 9.165Q43.29 8.346 43.836 6.552L55.224 -30.81Q55.458 -31.512 55.458 -31.98Q55.458 -32.838 55.068 -33.345Q54.678 -33.852 53.897999999999996 -34.398Q53.117999999999995 -35.022 52.806 -35.489999999999995Q52.494 -35.958 52.727999999999994 -36.738Q53.196 -38.532 57.641999999999996 -39.897Q62.087999999999994 -41.262 66.924 -41.262Q70.356 -41.262 72.579 -39.546Q74.80199999999999 -37.83 75.114 -34.788Q80.418 -41.574 87.048 -41.574Q93.054 -41.574 96.486 -37.596000000000004Q99.918 -33.618 99.918 -26.754ZM79.872 -28.002Q79.872 -29.64 79.36500000000001 -30.147Q78.858 -30.654 77.922 -30.654Q77.22 -30.654 76.128 -29.991Q75.036 -29.328 73.944 -27.768L67.782 -7.332Q68.71799999999999 -6.396 70.044 -6.396Q72.15 -6.396 74.061 -8.775Q75.972 -11.154 78.0 -18.408Q79.872 -25.35 79.872 -28.002ZM129.168 -34.866Q129.168 -33.072 128.622 -31.434L121.446 -8.112Q121.212 -7.176 121.212 -6.474Q121.212 -5.46 121.602 -4.875Q121.992 -4.29 122.694 -3.7439999999999998Q123.24000000000001 -3.198 123.474 -2.847Q123.708 -2.496 123.55199999999999 -1.95Q123.162 -0.9359999999999999 121.992 -0.46799999999999997Q120.822 0.0 118.404 0.0H100.62Q98.592 0.0 97.656 -0.663Q96.72 -1.326 97.032 -2.418Q97.344 -3.354 98.67 -4.056Q99.84 -4.68 100.62 -5.538Q101.4 -6.396 101.946 -8.268L108.732 -30.81Q108.96600000000001 -31.512 108.96600000000001 -31.98Q108.96600000000001 -32.838 108.57600000000001 -33.345Q108.186 -33.852 107.406 -34.398Q106.626 -35.022 106.314 -35.489999999999995Q106.002 -35.958 106.236 -36.738Q106.70400000000001 -38.532 111.15 -39.897Q115.596 -41.262 120.432 -41.262Q124.956 -41.262 127.06200000000001 -39.546Q129.168 -37.83 129.168 -34.866ZM132.756 -51.636Q132.756 -49.608 131.703 -47.658Q130.65 -45.708 128.739 -44.498999999999995Q126.828 -43.29 124.488 -43.29Q121.524 -43.29 119.535 -45.278999999999996Q117.546 -47.268 117.468 -50.232Q117.468 -52.182 118.482 -54.093Q119.49600000000001 -56.004 121.36800000000001 -57.251999999999995Q123.24000000000001 -58.5 125.658 -58.5Q128.7 -58.5 130.728 -56.510999999999996Q132.756 -54.522 132.756 -51.636ZM176.98199999999997 -10.764Q176.826 -10.452 176.826 -9.828Q176.826 -9.282 177.099 -8.969999999999999Q177.37199999999999 -8.658 177.83999999999997 -8.658Q178.77599999999998 -8.658 179.43899999999996 -9.477Q180.10199999999998 -10.296 180.33599999999998 -10.296Q180.726 -10.296 180.95999999999998 -9.789Q181.194 -9.282 181.194 -8.58Q181.272 -6.318 179.712 -4.173Q178.152 -2.028 175.149 -0.663Q172.146 0.702 167.934 0.702Q162.786 0.702 159.744 -1.677Q156.702 -4.056 156.624 -8.034Q156.624 -10.92 158.028 -14.508L162.31799999999998 -25.74Q162.708 -26.754 162.708 -27.378Q162.708 -28.392 162.04500000000002 -28.977Q161.382 -29.562 160.446 -29.562Q158.73 -29.562 157.17 -27.963Q155.60999999999999 -26.364 154.908 -24.024L150.072 -8.112Q149.76 -7.254 149.76 -6.474Q149.76 -5.538 150.14999999999998 -4.953Q150.54 -4.368 151.242 -3.7439999999999998Q151.78799999999998 -3.276 152.022 -2.886Q152.256 -2.496 152.1 -1.95Q151.78799999999998 -0.9359999999999999 150.618 -0.46799999999999997Q149.44799999999998 0.0 146.952 0.0H129.16799999999998Q127.13999999999999 0.0 126.243 -0.663Q125.34599999999999 -1.326 125.57999999999998 -2.418Q125.892 -3.354 127.21799999999999 -4.056Q128.38799999999998 -4.68 129.16799999999998 -5.538Q129.94799999999998 -6.396 130.494 -8.268L137.43599999999998 -30.81Q137.59199999999998 -31.2 137.59199999999998 -31.902Q137.59199999999998 -32.76 137.24099999999999 -33.227999999999994Q136.89 -33.696 136.10999999999999 -34.398Q135.32999999999998 -35.022 135.01799999999997 -35.489999999999995Q134.706 -35.958 134.94 -36.738Q135.408 -38.532 139.85399999999998 -39.897Q144.29999999999998 -41.262 149.136 -41.262Q153.036 -41.262 155.298 -39.117000000000004Q157.56 -36.972 157.326 -33.15Q160.524 -37.752 164.112 -39.507000000000005Q167.7 -41.262 171.91199999999998 -41.262Q176.67 -41.262 179.59499999999997 -38.376000000000005Q182.51999999999998 -35.49 182.51999999999998 -30.888Q182.51999999999998 -28.47 181.73999999999998 -26.13ZM232.82999999999998 -10.764Q232.674 -10.452 232.674 -9.828Q232.674 -9.282 232.947 -8.969999999999999Q233.22 -8.658 233.688 -8.658Q234.624 -8.658 235.28699999999998 -9.477Q235.95 -10.296 236.184 -10.296Q236.574 -10.296 236.808 -9.789Q237.042 -9.282 237.042 -8.58Q237.12 -6.318 235.56 -4.173Q234.0 -2.028 230.997 -0.663Q227.994 0.702 223.782 0.702Q218.63400000000001 0.702 215.592 -1.677Q212.55 -4.056 212.472 -8.034Q212.472 -10.92 213.876 -14.508L218.166 -25.74Q218.556 -26.754 218.556 -27.378Q218.556 -28.392 217.89300000000003 -28.977Q217.23000000000002 -29.562 216.294 -29.562Q214.578 -29.562 213.018 -27.963Q211.458 -26.364 210.756 -24.024L205.92000000000002 -8.112Q205.608 -7.254 205.608 -6.474Q205.608 -5.538 205.998 -4.953Q206.388 -4.368 207.09 -3.7439999999999998Q207.636 -3.276 207.87 -2.886Q208.104 -2.496 207.948 -1.95Q207.636 -0.9359999999999999 206.466 -0.46799999999999997Q205.296 0.0 202.8 0.0H185.016Q182.988 0.0 182.091 -0.663Q181.194 -1.326 181.428 -2.418Q181.74 -3.354 183.066 -4.056Q184.236 -4.68 185.016 -5.538Q185.796 -6.396 186.342 -8.268L193.284 -30.81Q193.44 -31.2 193.44 -31.902Q193.44 -32.76 193.089 -33.227999999999994Q192.738 -33.696 191.958 -34.398Q191.178 -35.022 190.86599999999999 -35.489999999999995Q190.554 -35.958 190.788 -36.738Q191.256 -38.532 195.702 -39.897Q200.148 -41.262 204.984 -41.262Q208.88400000000001 -41.262 211.14600000000002 -39.117000000000004Q213.40800000000002 -36.972 213.174 -33.15Q216.372 -37.752 219.96 -39.507000000000005Q223.548 -41.262 227.76 -41.262Q232.518 -41.262 235.44299999999998 -38.376000000000005Q238.368 -35.49 238.368 -30.888Q238.368 -28.47 237.588 -26.13ZM289.302 -30.966Q289.302 -26.832 287.82 -22.074Q284.934 -12.48 278.577 -3.978Q272.22 4.524 263.991 9.672Q255.762 14.82 247.572 14.82Q243.51600000000002 14.82 240.591 13.416Q237.66600000000003 12.012 236.14500000000004 9.672Q234.62400000000002 7.332 234.62400000000002 4.68Q234.62400000000002 3.51 235.014 2.106Q235.716 -0.078 237.354 -1.248Q238.99200000000002 -2.418 241.25400000000002 -2.418Q244.842 -2.418 247.14300000000003 0.038999999999999924Q249.44400000000002 2.496 250.068 6.786Q255.06 6.552 259.272 2.496Q255.294 1.794 253.383 -0.19500000000000006Q251.472 -2.184 250.77 -6.396L247.65 -25.506Q247.41600000000003 -26.988 246.98700000000002 -27.573Q246.55800000000002 -28.158 245.85600000000002 -28.158Q245.31 -28.158 244.56900000000002 -27.612000000000002Q243.828 -27.066 243.51600000000002 -27.066Q242.89200000000002 -27.066 242.89200000000002 -28.392Q242.89200000000002 -29.483999999999998 243.282 -30.732Q244.686 -35.178 248.508 -38.259Q252.33 -41.34 257.40000000000003 -41.34Q262.392 -41.34 264.771 -38.376000000000005Q267.15000000000003 -35.412 267.85200000000003 -29.25L270.192 -12.09Q270.42600000000004 -10.14 271.596 -10.14Q273.0 -10.14 274.872 -12.675Q276.744 -15.21 278.538 -19.89Q276.19800000000004 -21.996 274.95000000000005 -24.726Q273.702 -27.456 273.702 -30.576Q273.702 -32.994 274.326 -34.944Q275.262 -38.064 277.251 -39.663Q279.24 -41.262 281.736 -41.262Q285.168 -41.262 287.235 -38.492999999999995Q289.302 -35.724 289.302 -30.966Z" fill="#FFFFFF"/><path transform="translate(92.12 347)" d="M6.63 -8.52V-12.66H10.26Q11.49 -12.66 12.135 -13.26Q12.78 -13.86 12.78 -14.85Q12.78 -15.84 12.135 -16.439999999999998Q11.49 -17.04 10.26 -17.04H6.63V-21.36H11.219999999999999Q13.44 -21.36 15.120000000000001 -20.549999999999997Q16.8 -19.74 17.759999999999998 -18.299999999999997Q18.72 -16.86 18.72 -14.94Q18.72 -13.02 17.744999999999997 -11.579999999999998Q16.77 -10.139999999999999 15.03 -9.329999999999998Q13.29 -8.52 10.92 -8.52ZM1.77 0.0V-21.36H7.77V0.0ZM13.29 0.0 7.47 -9.12 12.87 -10.29 20.099999999999998 0.0ZM32.02 0.0V-21.36H38.019999999999996V0.0ZM36.88 0.0V-4.9799999999999995H48.34V0.0ZM36.88 -8.459999999999999V-13.32H47.230000000000004V-8.459999999999999ZM36.88 -16.38V-21.36H48.16V-16.38ZM66.05 -7.5V-11.82H69.92Q70.61 -11.82 71.195 -12.105Q71.78 -12.389999999999999 72.14 -12.974999999999998Q72.5 -13.559999999999999 72.5 -14.43Q72.5 -15.299999999999999 72.14 -15.884999999999998Q71.78 -16.47 71.195 -16.755Q70.61 -17.04 69.92 -17.04H66.05V-21.36H71.09Q73.16 -21.36 74.825 -20.535Q76.49000000000001 -19.71 77.465 -18.165Q78.44 -16.62 78.44 -14.43Q78.44 -12.27 77.465 -10.71Q76.49000000000001 -9.15 74.825 -8.325Q73.16 -7.5 71.09 -7.5ZM61.190000000000005 0.0V-21.36H67.19V0.0ZM89.16000000000001 0.0 97.29 -21.36H103.41L111.45 0.0H105.21000000000001L99.24000000000001 -18.15H101.4L95.28 0.0ZM94.44 -3.5999999999999996V-8.28H106.38V-3.5999999999999996ZM123.39999999999999 0.0V-21.36H129.4V0.0ZM147.79999999999998 -8.52V-12.66H151.42999999999998Q152.66 -12.66 153.305 -13.26Q153.95 -13.86 153.95 -14.85Q153.95 -15.84 153.305 -16.439999999999998Q152.66 -17.04 151.42999999999998 -17.04H147.79999999999998V-21.36H152.39Q154.60999999999999 -21.36 156.29 -20.549999999999997Q157.97 -19.74 158.93 -18.299999999999997Q159.89 -16.86 159.89 -14.94Q159.89 -13.02 158.915 -11.579999999999998Q157.94 -10.139999999999999 156.2 -9.329999999999998Q154.45999999999998 -8.52 152.08999999999997 -8.52ZM142.94 0.0V-21.36H148.94V0.0ZM154.45999999999998 0.0 148.64 -9.12 154.04 -10.29 161.26999999999998 0.0ZM180.08999999999997 0.36Q177.35999999999999 0.36 175.33499999999998 -0.435Q173.30999999999997 -1.23 171.6 -2.9699999999999998L175.35 -6.72Q176.51999999999998 -5.609999999999999 177.81 -5.0249999999999995Q179.1 -4.4399999999999995 180.57 -4.4399999999999995Q181.79999999999998 -4.4399999999999995 182.42999999999998 -4.8149999999999995Q183.05999999999997 -5.1899999999999995 183.05999999999997 -5.85Q183.05999999999997 -6.51 182.51999999999998 -6.945Q181.98 -7.38 181.09499999999997 -7.725Q180.20999999999998 -8.07 179.14499999999998 -8.43Q178.07999999999998 -8.79 177.02999999999997 -9.3Q175.98 -9.81 175.09499999999997 -10.545Q174.20999999999998 -11.28 173.67 -12.375Q173.13 -13.469999999999999 173.13 -15.059999999999999Q173.13 -17.13 174.12 -18.63Q175.10999999999999 -20.13 176.90999999999997 -20.924999999999997Q178.70999999999998 -21.72 181.14 -21.72Q183.54 -21.72 185.59499999999997 -20.955Q187.64999999999998 -20.189999999999998 189.0 -18.779999999999998L185.22 -15.03Q184.23 -15.99 183.24 -16.455Q182.25 -16.919999999999998 181.07999999999998 -16.919999999999998Q180.14999999999998 -16.919999999999998 179.59499999999997 -16.619999999999997Q179.04 -16.32 179.04 -15.719999999999999Q179.04 -15.09 179.57999999999998 -14.684999999999999Q180.11999999999998 -14.28 181.005 -13.95Q181.89 -13.62 182.95499999999998 -13.26Q184.01999999999998 -12.9 185.07 -12.405000000000001Q186.11999999999998 -11.91 187.005 -11.145Q187.89 -10.379999999999999 188.43 -9.239999999999998Q188.97 -8.1 188.97 -6.4799999999999995Q188.97 -3.21 186.64499999999998 -1.425Q184.32 0.36 180.08999999999997 0.36Z" fill="#F5C518"/></svg></div>
+      <div class="stats">
+        <div class="stat"><b>24<i>hr</i></b><small>Turnaround</small></div>
+        <div class="stat"><b>£<i>75</i></b><small>Services from</small></div>
+        <div class="stat"><b>E<i>+</i></b><small>E-bike ready</small></div>
       </div>
     </div>
   </div>
 </section>
+<div class="stripe-band" aria-hidden="true"><span></span><span></span><span></span></div>
 
-<!-- SERVICES -->
 <section id="services">
-  <div class="fade-up">
-    <div class="section-tag">Service Packages</div>
-    <h2 class="section-title">FIND YOUR FIT</h2>
-    <p class="section-sub">Three tiers of care for every ride. All packages include a final quality check before we hand your bike back.</p>
-  </div>
-  <div class="packages-grid fade-up">
-    <div class="package-card">
-      <div class="pkg-title">BASIC SERVICE</div>
-      <div class="pkg-sub">Perfect for regular maintenance</div>
-      <ul class="pkg-features">
-        <li class="pkg-feature">Brakes inspection &amp; adjustment</li>
-        <li class="pkg-feature">Gear check &amp; adjustment</li>
-        <li class="pkg-feature">Safety check</li>
-        <li class="pkg-feature">Bolts torque check</li>
-        <li class="pkg-feature">Tyre pressure</li>
-      </ul>
-      <div class="pkg-price"><sup>£</sup>75</div>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag"><span class="stripes on-light" aria-hidden="true"><span></span><span></span><span></span></span>Service packages</div>
+      <h2>Find your fit</h2>
+      <p class="lead">Three tiers of care for every ride. All packages include a final quality check before we hand your bike back.</p>
     </div>
-    <div class="package-card featured">
-      <div class="pkg-badge">⭐ Most Popular</div>
-      <div class="pkg-title">INTERIM SERVICE</div>
-      <div class="pkg-sub">All Basic + extras for regular riders</div>
-      <ul class="pkg-features">
-        <li class="pkg-feature">All Basic Service items</li>
-        <li class="pkg-feature">Drivetrain clean</li>
-        <li class="pkg-feature">Wheel trues</li>
-        <li class="pkg-feature">Diagnostics</li>
-        <li class="pkg-feature">24 hour turn around</li>
-      </ul>
-      <div class="pkg-price"><sup>£</sup>105</div>
-    </div>
-    <div class="package-card">
-      <div class="pkg-title">FULL OVERHAUL</div>
-      <div class="pkg-sub">Complete restoration &amp; deep clean</div>
-      <ul class="pkg-features">
-        <li class="pkg-feature">All Basic &amp; Interim items</li>
-        <li class="pkg-feature">Full stripdown</li>
-        <li class="pkg-feature">Deep clean</li>
-        <li class="pkg-feature">Bearing service</li>
-        <li class="pkg-feature">Full safety check</li>
-        <li class="pkg-feature">Electrical diagnostic</li>
-      </ul>
-      <div class="pkg-price"><sup>£</sup>150</div>
-    </div>
-  </div>
-  <div style="text-align:center; margin-top:48px;" class="fade-up">
-    <a href="https://wa.me/447495753650?text=Hi!%20I'd%20like%20to%20book%20a%20service%20package." target="_blank" class="btn-primary" style="background:var(--yellow);color:var(--navy);">Book a Package →</a>
-  </div>
-</section>
-
-<!-- PRICING TABLE -->
-<section id="pricing">
-  <div class="fade-up">
-    <div class="section-tag">Individual Repairs</div>
-    <h2 class="section-title">TRANSPARENT PRICING</h2>
-    <p class="section-sub">No hidden fees. Fixed prices across all our repair categories, from brake bleeds to full electrical diagnostics.</p>
-  </div>
-  <div class="pricing-tabs fade-up" id="pricingTabs">
-    <button class="tab-btn active" data-tab="diagnostics">Diagnostics</button>
-    <button class="tab-btn" data-tab="electrical">Electrical</button>
-    <button class="tab-btn" data-tab="brakes">Brakes</button>
-    <button class="tab-btn" data-tab="drivetrain">Drivetrain</button>
-    <button class="tab-btn" data-tab="tyres">Tyres</button>
-  </div>
-
-  <!-- Diagnostics -->
-  <div class="pricing-panel active fade-up" id="tab-diagnostics">
-    <table class="pricing-table">
-      <thead><tr><th>Service</th><th>Price</th></tr></thead>
-      <tbody>
-        <tr class="category-row"><td colspan="2">Diagnostics &amp; General</td></tr>
-        <tr><td>E-Bike Diagnostic Check (system scan, error codes, test ride)</td><td>£30</td></tr>
-        <tr><td>Full Safety Inspection (brakes, drivetrain, electrics, torque check)</td><td>£50</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Electrical -->
-  <div class="pricing-panel fade-up" id="tab-electrical">
-    <table class="pricing-table">
-      <thead><tr><th>Service</th><th>Price</th></tr></thead>
-      <tbody>
-        <tr class="category-row"><td colspan="2">Electrical</td></tr>
-        <tr><td>Electrical Fault Tracing (wiring, connectors, sensors)</td><td>£40</td></tr>
-        <tr><td>Controller Replacement &amp; Setup</td><td>£120</td></tr>
-        <tr><td>Motor Service / Swap – Hub Drive</td><td>£100</td></tr>
-        <tr><td>Motor Service / Swap – Mid Drive</td><td>£200</td></tr>
-        <tr><td>Lighting Repair – Front</td><td>£20</td></tr>
-        <tr><td>Lighting Repair – Rear</td><td>£40</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Brakes -->
-  <div class="pricing-panel fade-up" id="tab-brakes">
-    <table class="pricing-table">
-      <thead><tr><th>Service</th><th>Price</th></tr></thead>
-      <tbody>
-        <tr class="category-row"><td colspan="2">Brakes</td></tr>
-        <tr><td>Brake Adjustment</td><td>£20</td></tr>
-        <tr><td>Brake Pad Replacement (per end)</td><td>£13</td></tr>
-        <tr><td>Hydraulic Brake Bleed (per end)</td><td>£35</td></tr>
-        <tr><td>Full Brake System Overhaul</td><td>£90</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Drivetrain -->
-  <div class="pricing-panel fade-up" id="tab-drivetrain">
-    <table class="pricing-table">
-      <thead><tr><th>Service</th><th>Price</th></tr></thead>
-      <tbody>
-        <tr class="category-row"><td colspan="2">Drivetrain</td></tr>
-        <tr><td>Gear Indexing / Adjustment</td><td>£15</td></tr>
-        <tr><td>Chain Replacement</td><td>£25</td></tr>
-        <tr><td>Cassette / Freewheel Replacement</td><td>£30</td></tr>
-        <tr><td>Full Drivetrain Clean &amp; Service</td><td>£60</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Tyres -->
-  <div class="pricing-panel fade-up" id="tab-tyres">
-    <table class="pricing-table">
-      <thead><tr><th>Service</th><th>Price</th></tr></thead>
-      <tbody>
-        <tr class="category-row"><td colspan="2">Tyres &amp; Wheels</td></tr>
-        <tr><td>Tyre / Tube Replacement (per wheel)</td><td>£20</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p style="margin-top:20px; font-size:.82rem; color:var(--text-muted);">* All prices are for labour. Parts are charged separately at cost. Subject to change.</p>
-</section>
-
-<!-- WHY US -->
-<section id="why">
-  <div class="fade-up">
-    <div class="section-tag">Why Spinny</div>
-    <h2 class="section-title">BUILT ON TRUST &amp; EXPERTISE</h2>
-    <p class="section-sub">We live and breathe bikes. Whether it's your daily commuter or prized e-bike, you're in safe hands.</p>
-    <a href="https://wa.me/447495753650?text=Hi!%20I%20have%20a%20question%20about%20my%20bike." target="_blank" class="btn-primary" style="margin-top:32px; display:inline-flex;">Get in Touch →</a>
-  </div>
-  <div class="why-grid fade-up">
-    <div class="why-card">
-      <div class="why-icon">⚡</div>
-      <h4>E-Bike Specialists</h4>
-      <p>Fully equipped for electrical diagnostics, motor swaps, and controller setups.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">⏱️</div>
-      <h4>Same-Day Service</h4>
-      <p>Need it back fast? We offer same-day turnaround on most repairs.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">🔧</div>
-      <h4>All Brands Welcome</h4>
-      <p>Road, MTB, e-bike, cargo — we service them all with equal care.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">💬</div>
-      <h4>Direct Communication</h4>
-      <p>WhatsApp us directly for updates, quotes, and booking — no call queues.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="fade-up">
-    <div class="section-tag">Get In Touch</div>
-    <h2 class="section-title">LET'S GET<br/>YOUR BIKE BACK</h2>
-    <p class="section-sub">DM us, WhatsApp, or drop us an email. Same-day service available — just reach out.</p>
-  </div>
-  <div class="contact-methods fade-up">
-    <a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" class="contact-card wa">
-      <div class="cc-icon">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.531 5.852L.057 23.25c-.072.27.015.557.217.742.148.136.342.21.54.21.068 0 .136-.009.203-.027l5.687-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.698-.504-5.254-1.39l-.377-.218-3.377.883.9-3.288-.24-.384A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill-rule="evenodd"/></svg>
+    <div class="packages reveal">
+      <div class="pkg">
+        <h3>Basic Service</h3>
+        <p class="pkg-sub">Perfect for regular maintenance</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Brakes inspection &amp; adjustment</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gear check &amp; adjustment</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Safety check</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bolts torque check</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tyre pressure</li>
+        </ul>
+        <div class="price"><sup>£</sup>75</div>
       </div>
-      <div class="cc-label">WhatsApp</div>
-      <div class="cc-value">+44 7495 753650</div>
-    </a>
-    <a href="mailto:spinnyrepairs@gmail.com" class="contact-card">
-      <div class="cc-icon">✉️</div>
-      <div class="cc-label">Email</div>
-      <div class="cc-value">spinnyrepairs@gmail.com</div>
-    </a>
-    <a href="https://www.instagram.com/spinnyrepairs/" target="_blank" class="contact-card">
-      <div class="cc-icon">📸</div>
-      <div class="cc-label">Instagram</div>
-      <div class="cc-value">@spinnyrepairs</div>
-    </a>
-  </div>
-  <div class="fade-up">
-    <a href="https://share.google/6bEyi1leXCBBi4UIO" target="_blank" class="map-link">
-      📍 Find Us on Google Maps
-    </a>
+      <div class="pkg featured">
+        <span class="pkg-badge">Most popular</span>
+        <h3>Interim Service</h3>
+        <p class="pkg-sub">All Basic + extras for regular riders</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F5C518"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>All Basic Service items</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F5C518"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Drivetrain clean</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F5C518"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Wheel trues</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F5C518"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Diagnostics</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F5C518"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>24 hour turnaround</li>
+        </ul>
+        <div class="price"><sup>£</sup>105</div>
+      </div>
+      <div class="pkg">
+        <h3>Full Overhaul</h3>
+        <p class="pkg-sub">Complete restoration &amp; deep clean</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>All Basic &amp; Interim items</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full stripdown</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Deep clean</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bearing service</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Full safety check</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#EEF2FA"/><path d="m6 10.5 2.5 2.5L14 7.5" fill="none" stroke="#1F3A73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Electrical diagnostic</li>
+        </ul>
+        <div class="price"><sup>£</sup>150</div>
+      </div>
+    </div>
+    <div class="center reveal">
+      <a href="https://wa.me/447495753650?text=Hi!%20I'd%20like%20to%20book%20a%20service%20package." target="_blank" rel="noopener" class="btn btn-navy">Book a package →</a>
+    </div>
   </div>
 </section>
 
-<!-- SOCIALS -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag"><span class="stripes on-light" aria-hidden="true"><span></span><span></span><span></span></span>Individual repairs</div>
+      <h2>Straight-up <span class="script">pricing</span></h2>
+      <p class="lead">No hidden fees. Fixed prices across all our repair categories, from brake bleeds to full electrical diagnostics.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Repair categories">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="tab-diagnostics" id="t-diagnostics">Diagnostics</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-electrical" id="t-electrical">Electrical</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-brakes" id="t-brakes">Brakes</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-drivetrain" id="t-drivetrain">Drivetrain</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-tyres" id="t-tyres">Tyres</button>
+    </div>
+    <div class="reveal">
+      <div class="panel" role="tabpanel" id="tab-diagnostics" aria-labelledby="t-diagnostics">
+        <div class="table-box"><table><thead><tr><th>Diagnostics &amp; general</th><th>Price</th></tr></thead><tbody>
+          <tr><td>E-Bike Diagnostic Check (system scan, error codes, test ride)</td><td>£30</td></tr>
+          <tr><td>Full Safety Inspection (brakes, drivetrain, electrics, torque check)</td><td>£50</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-electrical" aria-labelledby="t-electrical" hidden>
+        <div class="table-box"><table><thead><tr><th>Electrical</th><th>Price</th></tr></thead><tbody>
+          <tr><td>Electrical Fault Tracing (wiring, connectors, sensors)</td><td>£40</td></tr>
+          <tr><td>Controller Replacement &amp; Setup</td><td>£120</td></tr>
+          <tr><td>Motor Service / Swap – Hub Drive</td><td>£100</td></tr>
+          <tr><td>Motor Service / Swap – Mid Drive</td><td>£200</td></tr>
+          <tr><td>Lighting Repair – Front</td><td>£20</td></tr>
+          <tr><td>Lighting Repair – Rear</td><td>£40</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-brakes" aria-labelledby="t-brakes" hidden>
+        <div class="table-box"><table><thead><tr><th>Brakes</th><th>Price</th></tr></thead><tbody>
+          <tr><td>Brake Adjustment</td><td>£20</td></tr>
+          <tr><td>Brake Pad Replacement (per end)</td><td>£13</td></tr>
+          <tr><td>Hydraulic Brake Bleed (per end)</td><td>£35</td></tr>
+          <tr><td>Full Brake System Overhaul</td><td>£90</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-drivetrain" aria-labelledby="t-drivetrain" hidden>
+        <div class="table-box"><table><thead><tr><th>Drivetrain</th><th>Price</th></tr></thead><tbody>
+          <tr><td>Gear Indexing / Adjustment</td><td>£15</td></tr>
+          <tr><td>Chain Replacement</td><td>£25</td></tr>
+          <tr><td>Cassette / Freewheel Replacement</td><td>£30</td></tr>
+          <tr><td>Full Drivetrain Clean &amp; Service</td><td>£60</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel" role="tabpanel" id="tab-tyres" aria-labelledby="t-tyres" hidden>
+        <div class="table-box"><table><thead><tr><th>Tyres &amp; wheels</th><th>Price</th></tr></thead><tbody>
+          <tr><td>Tyre / Tube Replacement (per wheel)</td><td>£20</td></tr>
+        </tbody></table></div>
+      </div>
+      <p class="note">* All prices are for labour. Parts are charged separately at cost. Subject to change.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="tag"><span class="stripes on-light" aria-hidden="true"><span></span><span></span><span></span></span>Why Spinny</div>
+      <h2>Built on trust &amp; <span class="script">expertise</span></h2>
+      <p class="lead">We live and breathe bikes. Whether it's your daily commuter or prized e-bike, you're in safe hands.</p>
+      <a href="https://wa.me/447495753650?text=Hi!%20I%20have%20a%20question%20about%20my%20bike." target="_blank" rel="noopener" class="btn btn-navy" style="margin-top: 32px">Get in touch →</a>
+    </div>
+    <div class="why-cards reveal">
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#F5C518" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>E-bike specialists</h3>
+        <p>Fully equipped for electrical diagnostics, motor swaps, and controller setups.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+        <h3>Same-day service</h3>
+        <p>Need it back fast? We offer same-day turnaround on most repairs.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>All brands welcome</h3>
+        <p>Road, MTB, e-bike, cargo — we service them all with equal care.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>Direct communication</h3>
+        <p>WhatsApp us directly for updates, quotes, and booking — no call queues.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="tag"><span class="stripes" aria-hidden="true"><span></span><span></span><span></span></span>Get in touch</div>
+      <h2>Let's get your bike <span class="script" style="color: var(--yellow)">back</span></h2>
+      <p class="lead">DM us, WhatsApp, or drop us an email. Same-day service available — just reach out.</p>
+    </div>
+    <div class="contact-cards reveal">
+      <a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" rel="noopener" class="contact-card wa"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.531 5.852L.057 23.25c-.072.27.015.557.217.742.148.136.342.21.54.21.068 0 .136-.009.203-.027l5.687-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.698-.504-5.254-1.39l-.377-.218-3.377.883.9-3.288-.24-.384A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill-rule="evenodd"/></svg><small>WhatsApp</small><span>+44 7495 753650</span></a>
+      <a href="mailto:spinnyrepairs@gmail.com" class="contact-card"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><small>Email</small><span>spinnyrepairs@gmail.com</span></a>
+      <a href="https://www.instagram.com/spinnyrepairs/" target="_blank" rel="noopener" class="contact-card"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#F5C518"/></svg><small>Instagram</small><span>@spinnyrepairs</span></a>
+    </div>
+    <div class="reveal">
+      <a href="https://share.google/6bEyi1leXCBBi4UIO" target="_blank" rel="noopener" class="btn btn-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Find us on Google Maps</a>
+    </div>
+  </div>
+</section>
+
 <section id="socials">
-  <div class="section-tag" style="justify-content:center; display:flex; margin-bottom:24px;">Follow Along</div>
-  <div class="socials-inner">
-    <a href="https://www.instagram.com/spinnyrepairs/" target="_blank" class="social-btn instagram" style="--accent:#E4405F">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-      Instagram
-    </a>
-    <a href="https://www.tiktok.com/@spinnyrepairs" target="_blank" class="social-btn tiktok" style="--accent:#000000">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"/></svg>
-      TikTok
-    </a>
-    <a href="https://www.facebook.com/p/Spinny-Repairs-Limited-61581541661536/" target="_blank" class="social-btn facebook" style="--accent:#1877F2">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-      Facebook
-    </a>
-    <a href="https://www.youtube.com/@spinnyrepairs" target="_blank" class="social-btn youtube" style="--accent:#FF0000">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-      YouTube
-    </a>
+  <div class="wrap">
+    <div class="tag"><span class="stripes on-light" aria-hidden="true"><span></span><span></span><span></span></span>Follow along</div>
+    <div class="socials">
+      <a href="https://www.instagram.com/spinnyrepairs/" target="_blank" rel="noopener" class="social"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@spinnyrepairs" target="_blank" rel="noopener" class="social"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"/></svg>TikTok</a>
+      <a href="https://www.facebook.com/p/Spinny-Repairs-Limited-61581541661536/" target="_blank" rel="noopener" class="social"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a>
+      <a href="https://www.youtube.com/@spinnyrepairs" target="_blank" rel="noopener" class="social"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>YouTube</a>
+    </div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
 <footer>
-  <span>© 2025 Spinny Repairs Limited. All rights reserved.</span>
-  <span>Made with 🚴 in London &nbsp;·&nbsp; <a href="mailto:spinnyrepairs@gmail.com">spinnyrepairs@gmail.com</a></span>
+  <div class="wrap foot">
+    <div class="foot-brand"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0.00 47.00 375.00 210.00"><rect x="24" y="118" width="176" height="18" rx="9" fill="#F5C518"/><rect x="44" y="143" width="156" height="18" rx="9" fill="#FFFFFF"/><rect x="64" y="168" width="136" height="18" rx="9" fill="#6F8DCB"/><g transform="translate(270 152)"><circle r="74" fill="none" stroke="#FFFFFF" stroke-width="14"/><g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><line x1="-60" x2="60" transform="rotate(0)"/><line x1="-60" x2="60" transform="rotate(30)"/><line x1="-60" x2="60" transform="rotate(60)"/><line x1="-60" x2="60" transform="rotate(90)"/><line x1="-60" x2="60" transform="rotate(120)"/><line x1="-60" x2="60" transform="rotate(150)"/></g><circle r="18" fill="#F5C518" stroke="#F5C518" stroke-width="4"/><path d="M2 -10 L-6 2 L-1 2 L-3 10 L6 -2 L1 -2 Z" fill="#1F3A73"/></g></svg><span>© <span id="year">2026</span> Spinny Repairs Limited. All rights reserved.</span></div>
+    <span>Made in London · <a href="mailto:spinnyrepairs@gmail.com">spinnyrepairs@gmail.com</a></span>
+  </div>
 </footer>
 
-<!-- WhatsApp Float Button -->
-<a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" class="wa-float" title="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.531 5.852L.057 23.25c-.072.27.015.557.217.742.148.136.342.21.54.21.068 0 .136-.009.203-.027l5.687-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.698-.504-5.254-1.39l-.377-.218-3.377.883.9-3.288-.24-.384A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill-rule="evenodd"/></svg>
-</a>
+<a href="https://wa.me/447495753650?text=Hi%20Spinny%20Repairs!%20I'd%20like%20to%20book%20a%20repair." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.531 5.852L.057 23.25c-.072.27.015.557.217.742.148.136.342.21.54.21.068 0 .136-.009.203-.027l5.687-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.698-.504-5.254-1.39l-.377-.218-3.377.883.9-3.288-.24-.384A10 10 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill-rule="evenodd"/></svg></a>
 
 <script>
-  // Navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () { navbar.classList.toggle('scrolled', window.scrollY > 20); });
+
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.hidden = true; });
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
+    });
   });
 
-  // Pricing tabs
-  document.getElementById('pricingTabs').addEventListener('click', e => {
-    const btn = e.target.closest('.tab-btn');
-    if (!btn) return;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Fade-up on scroll
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+  }
 </script>
 </body>
 </html>
